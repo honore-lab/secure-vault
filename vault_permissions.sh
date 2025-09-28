@@ -17,7 +17,7 @@ update_permission() {
   fi
   chmod "$perm" "$VAULT_DIR/$file" 2>/dev/null
   if [ $? -ne 0 ]; then
-    echo "⚠️ Could not apply permission '$perm' to $file — make sure you entered a numeric mode like 600."
+    echo " Could not apply permission '$perm' to $file — make sure you entered a numeric mode like 600."
   else
     echo "Updated $file permissions to $perm"
   fi
@@ -28,5 +28,5 @@ update_permission "secrets.txt" 640
 update_permission "logs.txt" 644
 
 echo ""
-echo "✅ Final Vault File Permissions:"
+echo " Final Vault File Permissions:"
 ls -l "$VAULT_DIR"

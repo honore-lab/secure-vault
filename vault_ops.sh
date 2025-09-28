@@ -1,7 +1,7 @@
 #!/bin/bash
 VAULT_DIR="$HOME/secure_vault"
 if [ ! -d "$VAULT_DIR" ]; then
-  echo "❌ Error: secure_vault does not exist. Run vault_setup.sh first."
+  echo "Error: secure_vault does not exist. Run vault_setup.sh first."
   exit 1
 fi
 
@@ -20,7 +20,7 @@ while true; do
     1)
       read -p "Enter new secret (single-line): " secret
       echo "$secret" >> "$VAULT_DIR/secrets.txt"
-      echo "✅ Secret added."
+      echo " Secret added."
       ;;
     2)
       read -p "Enter exact text to find (case-sensitive): " old
@@ -29,9 +29,9 @@ while true; do
         # use -i.bak for compatibility, then remove .bak
         sed -i.bak "0,/$old/{s/$old/$new/}" "$VAULT_DIR/secrets.txt"
         rm -f "$VAULT_DIR/secrets.txt.bak"
-        echo "✅ Secret updated (first match replaced)."
+        echo " Secret updated (first match replaced)."
       else
-        echo "❌ No match found."
+        echo " No match found."
       fi
       ;;
     3)
@@ -40,17 +40,17 @@ while true; do
         msg="Log entry"
       fi
       echo "$(date +"%Y-%m-%d %H:%M:%S") - $msg" >> "$VAULT_DIR/logs.txt"
-      echo "✅ Log entry added."
+      echo " Log entry added."
       ;;
     4)
-      echo "ACCESS DENIED 🚫"
+      echo "ACCESS DENIED "
       ;;
     5)
-      echo "👋 Exiting Secure Vault."
+      echo " Exiting Secure Vault."
       exit 0
       ;;
     *)
-      echo "❌ Invalid option."
+      echo " Invalid option."
       ;;
   esac
 done

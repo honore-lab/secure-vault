@@ -3,7 +3,7 @@ VAULT_DIR="$HOME/secure_vault"
 REPORT="$VAULT_DIR/vault_report.txt"
 
 if [ ! -d "$VAULT_DIR" ]; then
-  echo "❌ Error: secure_vault does not exist. Run vault_setup.sh first."
+  echo " Error: secure_vault does not exist. Run vault_setup.sh first."
   exit 1
 fi
 
@@ -24,9 +24,9 @@ for filepath in "$VAULT_DIR"/*; do
   echo "Permissions: $perms" >> "$REPORT"
 
   if [ "$numeric_perm" -gt 644 ] 2>/dev/null; then
-    echo "⚠️ SECURITY RISK DETECTED" >> "$REPORT"
+    echo " SECURITY RISK DETECTED" >> "$REPORT"
   fi
   echo "-----------------------------" >> "$REPORT"
 done
 
-echo "✅ Vault security report created at $REPORT"
+echo " Vault security report created at $REPORT"
